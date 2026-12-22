@@ -1,81 +1,89 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 
-    <title>聖誕暖心留言小卡</title>
+<title>聖誕暖心留言小卡</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #fff9ee;
-            font-family: "Microsoft JhengHei", sans-serif;
-            color: #164a38;
-        }
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #fff9ee;
+    font: 20px/1.7 "Microsoft JhengHei",
+          "PingFang TC", sans-serif;
+    color: #164a38;
+}
 
-        .card {
-            width: 100%;
-            max-width: 480px;
-            padding: 35px 25px;
-            background: white;
-            border-radius: 25px;
-            border: 2px solid #e8bb71;
-            text-align: center;
-            box-shadow: 0 8px 25px #00000012;
-        }
+main {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    padding: 30px 22px;
+    background: #fff;
+    border: 2px solid #e8bb71;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px #164a3815;
+}
 
-        .christmas {
-            font-size: 60px;
-        }
+.ornament {
+    font-size: 45px;
+}
 
-        h1 {
-            font-size: 32px;
-            line-height: 1.5;
-        }
+h1 {
+    font-size: 32px;
+    line-height: 1.35;
+    margin: 12px 0;
+}
 
-        p {
-            font-size: 21px;
-            line-height: 1.8;
-        }
+p {
+    font-size: 20px;
+    margin: 18px 0;
+    line-height: 1.75;
+}
 
-        .button {
-            display: block;
-            background: #a42d3f;
-            color: white;
-            padding: 20px 12px;
-            border-radius: 15px;
-            text-decoration: none;
-            font-size: 24px;
-            font-weight: bold;
-            margin-top: 25px;
-        }
+a {
+    display: block;
+    background: #a42d3f;
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 13px;
+    margin-top: 22px;
+}
 
-        .footer {
-            margin-top: 25px;
-            font-size: 17px;
-            line-height: 1.7;
-            color: #657568;
-        }
-    </style>
+a:focus-visible {
+    outline: 3px solid #e8bb71;
+    outline-offset: 4px;
+}
+
+footer {
+    font-size: 17px;
+    color: #53685b;
+    margin-top: 20px;
+}
+</style>
+
 </head>
 
 <body>
 
-<main class="card">
+<main>
 
-    <div class="christmas">🎄</div>
+    <div class="ornament">🎄</div>
 
     <h1>聖誕暖心留言小卡</h1>
 
@@ -84,15 +92,14 @@
         寫成一份溫暖的聖誕心意。
     </p>
 
-    <a class="button"
-       href="https://script.google.com/macros/s/AKfycbzl5pshCYDXIDWdG98ttAfsRumwSAE_DIZvnWXXM8sW-2WiKKKVYanpK2RUkBSH_xBe/exec">
-        🎁 開始寫下暖心小語
+    <a href="https://script.google.com/macros/s/AKfycbwcnN4q2SR_sMA831H68hocHokzvRrp647sqkMRiEQUrXuoHP1Hu6fWLG8CuAIR02hG/exec"
+       rel="noreferrer">
+        🎁 開始匿名留言
     </a>
 
-    <div class="footer">
-        匿名留言，傳遞溫暖。<br>
-        讓每一份感謝，都成為美好的回憶。
-    </div>
+    <footer>
+        匿名留言，傳遞溫暖。
+    </footer>
 
 </main>
 
