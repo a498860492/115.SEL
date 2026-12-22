@@ -52,9 +52,9 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #e0a94d;outline-of
 <section class="card" id="writeCard" hidden>
   <h2>🎁 寫下暖心小語</h2>
   <div class="recipient">寫給：<span id="recipient"></span></div>
-  <label for="message">想對他說的話</label>
-  <textarea id="message" maxlength="300" placeholder="謝謝你總是在忙碌的時候伸出援手，有你一起工作真好！"></textarea>
-  <div class="counter" id="counter">0 / 300 字</div>
+  <label for="message">想對他說的話（最多25字）</label>
+  <textarea id="message" maxlength="25" placeholder="謝謝你總是伸出援手，有你真好！"></textarea>
+  <div class="counter" id="counter">0 / 25 字</div>
   <p class="help" id="updateNote" hidden>您已使用此裝置送出過留言，再次送出會更新原留言。</p>
   <button class="submit" id="save" disabled>匿名送出暖心小語</button>
   <div class="feedback" id="feedback" role="status" hidden></div>
@@ -114,8 +114,8 @@ function feedback(text,success){
 }
 function updateInput(){
   $('message').disabled=busy;
-  $('counter').textContent=$('message').value.length+' / 300 字';
-  $('save').disabled=busy||!recipient||!$('message').value.trim();
+  $('counter').textContent=$('message').value.length+' / 25 字';
+  $('save').disabled=busy||!recipient||!$('message').value.trim()||$('message').value.length>25;
   $('save').textContent=busy?'正在送出，請稍候…':records[recipient]?.done?'更新匿名留言':'匿名送出暖心小語';
   $('updateNote').hidden=!records[recipient]?.done;
 }
@@ -146,7 +146,7 @@ function selectPerson(name){
 $('message').addEventListener('input',updateInput);
 $('save').addEventListener('click',()=>{
   const message=$('message').value.trim();
-  if(busy||!recipient||!message||message.length>300)return;
+  if(busy||!recipient||!message||message.length>25)return;
   const name=recipient;
   const record=records[name]||(records[name]={id:createId(),done:false});
   persist();
