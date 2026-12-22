@@ -1,107 +1,172 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-
 <title>聖誕暖心留言小卡</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 20px;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #fff9ee;
-    font: 20px/1.7 "Microsoft JhengHei",
-          "PingFang TC", sans-serif;
-    color: #164a38;
-}
-
-main {
-    width: 100%;
-    max-width: 480px;
-    text-align: center;
-    padding: 30px 22px;
-    background: #fff;
-    border: 2px solid #e8bb71;
-    border-radius: 24px;
-    box-shadow: 0 6px 18px #164a3815;
-}
-
-.ornament {
-    font-size: 45px;
-}
-
-h1 {
-    font-size: 32px;
-    line-height: 1.35;
-    margin: 12px 0;
-}
-
-p {
-    font-size: 20px;
-    margin: 18px 0;
-    line-height: 1.75;
-}
-
-a {
-    display: block;
-    background: #a42d3f;
-    color: white;
-    text-decoration: none;
-    font-size: 23px;
-    font-weight: 700;
-    padding: 16px;
-    border-radius: 13px;
-    margin-top: 22px;
-}
-
-a:focus-visible {
-    outline: 3px solid #e8bb71;
-    outline-offset: 4px;
-}
-
-footer {
-    font-size: 17px;
-    color: #53685b;
-    margin-top: 20px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0e7;color:#28372f;font:18px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif}
+.page{max-width:640px;min-height:100vh;margin:auto;background:#fff9ee}
+header{background:#164a38;color:white;text-align:center;padding:28px 16px;border-bottom:6px solid #e0ac56}
+header h1{font-size:32px;margin:9px 0;line-height:1.35}
+header p{font-size:19px;margin:0}
+.content{padding:18px}
+.card{padding:20px 16px;background:white;border:1px solid #e3dfd2;border-radius:18px;margin-bottom:18px}
+h2{font-size:24px;color:#164a38;margin:0 0 12px}
+.help{font-size:18px;color:#53685b;margin:0 0 14px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.person{min-height:60px;border:2px solid #dfe4dc;border-radius:12px;background:#fff;font:700 22px "Microsoft JhengHei",sans-serif;color:#28372f;cursor:pointer}
+.person.active{border-color:#a42d3f;background:#fff2ef;color:#a42d3f}
+.recipient{font-size:23px;font-weight:bold;color:#164a38;background:#f3f7f3;padding:13px;border-radius:12px;margin:14px 0 10px}
+label{font-size:20px;font-weight:bold;display:block;margin:8px 0}
+textarea{font:22px/1.7 "Microsoft JhengHei",sans-serif;width:100%;min-height:180px;border:2px solid #b9c7bf;border-radius:12px;padding:14px;background:#fffdf9}
+.counter{text-align:right;font-size:16px;color:#53685b;margin:5px 0 12px}
+.submit{width:100%;min-height:62px;font-size:23px;font-weight:bold;border:0;border-radius:13px;background:#a42d3f;color:white;cursor:pointer;padding:12px}
+.submit:disabled{background:#aaa;cursor:not-allowed}
+.feedback{margin:12px 0 0;padding:12px;border-radius:10px;font-size:18px;background:#e9f4ec;color:#164a38}
+.feedback.error{background:#fce9e7;color:#852332}
+footer{text-align:center;font-size:17px;padding:10px 0;color:#635c4e}
+[hidden]{display:none!important}
+button:focus-visible,textarea:focus-visible{outline:3px solid #e0a94d;outline-offset:3px}
+@media(min-width:600px){.names{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-
 </head>
-
 <body>
-
-<main>
-
-    <div class="ornament">🎄</div>
-
-    <h1>聖誕暖心留言小卡</h1>
-
-    <p>
-        把平時沒說出口的感謝，<br>
-        寫成一份溫暖的聖誕心意。
-    </p>
-
-    <a href="https://script.google.com/macros/s/AKfycbwcnN4q2SR_sMA831H68hocHokzvRrp647sqkMRiEQUrXuoHP1Hu6fWLG8CuAIR02hG/exec"
-       rel="noreferrer">
-        🎁 開始匿名留言
-    </a>
-
-    <footer>
-        匿名留言，傳遞溫暖。
-    </footer>
-
+<main class="page">
+<header>
+  <div style="font-size:28px">✦ ❄ 🎄 ❄ ✦</div>
+  <h1>聖誕暖心留言小卡</h1>
+  <p>把平時沒說出口的感謝，<br>寫成一份溫暖的聖誕心意。</p>
+</header>
+<div class="content">
+<section class="card">
+  <h2>想寫給哪一位同事？</h2>
+  <p class="help">請點選一位同事，寫下匿名感謝與祝福。</p>
+  
+  <div id="names" class="names"></div>
+</section>
+<section class="card" id="writeCard" hidden>
+  <h2>🎁 寫下暖心小語</h2>
+  <div class="recipient">寫給：<span id="recipient"></span></div>
+  <label for="message">想對他說的話</label>
+  <textarea id="message" maxlength="300" placeholder="謝謝你總是在忙碌的時候伸出援手，有你一起工作真好！"></textarea>
+  <div class="counter" id="counter">0 / 300 字</div>
+  <p class="help" id="updateNote" hidden>您已使用此裝置送出過留言，再次送出會更新原留言。</p>
+  <button class="submit" id="save" disabled>匿名送出暖心小語</button>
+  <div class="feedback" id="feedback" role="status" hidden></div>
+</section>
+<footer>🎄 讓每一份感謝，都成為美好的回憶。</footer>
+</div>
 </main>
+<script>
+const $=id=>document.getElementById(id);
+const storageKey='warmNotesAnonymous.v1';
+const GAS_URL='https://script.google.com/macros/s/AKfycbwcnN4q2SR_sMA831H68hocHokzvRrp647sqkMRiEQUrXuoHP1Hu6fWLG8CuAIR02hG/exec';
+const roster=[
+  '春宏','恩琪','姿言','美媛','祈鳳','庭瑜',
+  '嘉享','逸婷','苔君','舒茵','翠娟','珈汶',
+  '怡君','紋君','秋雯','宜峯','政彥','郁芳',
+  '資婷','騏臻','昱蓁','綵襄'
+];
+async function sendNote(body){
+  // Simple cross-origin POST: avoid custom headers and JSON content type, which
+  // would cause a preflight request that Apps Script web apps do not support.
+  const response=await fetch(GAS_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body:JSON.stringify(body),
+    redirect:'follow',
+    credentials:'omit',
+    cache:'no-store',
+    referrerPolicy:'no-referrer'
+  });
+  if(!response.ok)throw new Error('Google Sheet 連線未確認，請稍後重試。');
+  let result;
+  try{result=await response.json();}
+  catch(e){throw new Error('儲存尚未確認，請確認 Apps Script 已重新部署。');}
+  if(result.ok!==true||result.saved!==true){
+    throw new Error(result.message||'留言尚未確認儲存，請稍後重試。');
+  }
+  return result;
+}
+let recipient='',busy=false,records={};
+try {
+  const stored=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  if(stored&&typeof stored==='object'&&!Array.isArray(stored)) records=stored;
+} catch(error){}
 
+function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify(records));return true;}
+  catch(error){return false;}
+}
+function createId(){
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+function feedback(text,success){
+  $('feedback').textContent=text;
+  $('feedback').className='feedback'+(success?'':' error');
+  $('feedback').hidden=false;
+}
+function updateInput(){
+  $('message').disabled=busy;
+  $('counter').textContent=$('message').value.length+' / 300 字';
+  $('save').disabled=busy||!recipient||!$('message').value.trim();
+  $('save').textContent=busy?'正在送出，請稍候…':records[recipient]?.done?'更新匿名留言':'匿名送出暖心小語';
+  $('updateNote').hidden=!records[recipient]?.done;
+}
+function draw(){
+  $('names').replaceChildren();
+  roster.forEach(name=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='person'+(name===recipient?' active':'');
+    btn.textContent=name;
+    btn.disabled=busy;
+    btn.setAttribute('aria-pressed',String(name===recipient));
+    btn.addEventListener('click',()=>selectPerson(name));
+    $('names').appendChild(btn);
+  });
+}
+function selectPerson(name){
+  if(busy)return;
+  if($('message').value.trim()&&!confirm('留言尚未送出，確定要切換嗎？'))return;
+  recipient=name;
+  $('recipient').textContent=name;
+  $('message').value='';
+  $('feedback').hidden=true;
+  $('writeCard').hidden=false;
+  draw();updateInput();
+  $('writeCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('message').addEventListener('input',updateInput);
+$('save').addEventListener('click',()=>{
+  const message=$('message').value.trim();
+  if(busy||!recipient||!message||message.length>300)return;
+  const name=recipient;
+  const record=records[name]||(records[name]={id:createId(),done:false});
+  persist();
+  busy=true;
+  $('feedback').hidden=true;draw();updateInput();
+  sendNote({recipient:name,message:message,id:record.id})
+    .then(result=>{
+      busy=false;
+      record.done=true;
+      const saved=persist();
+      $('message').value='';
+      feedback('✓ 匿名暖心小語已成功送出！'+(saved?'':' 此裝置無法保留更新紀錄。'),true);
+      draw();updateInput();
+    }).catch(error=>{
+      busy=false;
+      feedback('尚未確認儲存。請保留文字並重試；若已儲存，重試同一則留言不會重複新增。'+(error.message && error.message!=='Failed to fetch'?'（'+error.message+'）':''),false);
+      draw();updateInput();
+    });
+});
+draw();
+</script>
 </body>
 </html>
